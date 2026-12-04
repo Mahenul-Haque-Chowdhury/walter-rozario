@@ -181,6 +181,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.45}
 .when{font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;color:#9fb0cf;text-align:right}
 .when b{display:block;font:400 clamp(26px,2.4vw,32px)/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;color:#fff;margin-bottom:4px}
 .when em{display:block;font-style:normal;color:var(--sun);margin-top:6px}
+.org-logo{display:block;width:max-content;margin-bottom:10px;line-height:0}.org-logo img{height:56px;width:auto;display:block}
 .org{display:block;font:500 14px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;color:#9fb0cf;margin-bottom:6px}
 .what h3{color:#fff;font-size:clamp(24px,2.4vw,30px)}
 .what>p{color:#c2cde3;max-width:60ch;margin:0}
@@ -237,6 +238,7 @@ nav a.c.on{box-shadow:none;color:#fff}
 footer{background:#07090d;color:#9fb0cf;padding:28px max(5vw,16px);align-items:center}
 footer a{color:#fff;text-decoration:none;font-weight:600}footer a:hover{color:#f3c77a}
 footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:600px){.org-logo img{height:44px}}
 /* Apple-style type tuning */body{font-size:18px;line-height:1.65;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em}h2{letter-spacing:-.035em;line-height:1.08}.cover h1{font-weight:700;letter-spacing:-.045em;line-height:1}.line{font-style:normal;font-weight:500;letter-spacing:-.015em}.intro p.big{font-weight:500;letter-spacing:-.022em}.stats b,.when b{font-weight:600;letter-spacing:-.05em}.sig{font-style:normal;font-weight:600}.quote blockquote{font-weight:600;letter-spacing:-.025em}.story p,.row p,.principles p,.cards p{line-height:1.65}
 @media(min-width:901px){.cover .wrap{max-width:1400px;padding-left:max(4vw,32px)}}
 /* ---------- mobile polish ---------- */
@@ -345,6 +347,21 @@ nav a.on{box-shadow:none;background:color-mix(in srgb,var(--green) 12%,transpare
 }
 img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #f3c77a}
 @media(max-width:600px){.cover{min-height:calc(92svh - 56px);align-items:center}.cover .wrap{padding-top:64px;padding-bottom:72px}}
+
+/* Field chapter: light mode */
+#field{background:#fff;color:#1d2a44;border-top:1px solid #e3e6ee;border-bottom:1px solid #e3e6ee}
+#field .label{color:#b07a12}
+#field .shead h2{color:#0d1b36}#field .shead.dark p{color:#4a5876}
+#field .tl li::before{background:#d6deeb}
+#field .tl li::after{background:#fff}
+#field .when{color:#5a6b8c}#field .when b{color:#0d1b36}#field .when em{color:#b07a12}
+#field .org{color:#0f7d6e}
+#field .what h3{color:#0d1b36}#field .what>p{color:#4a5876}
+#field .duties div{background:#f6f8fb;border-color:#e2e8f1}
+#field .duties div:hover{background:#fdf6e8;border-color:#ecd3a0}
+#field .duties svg{stroke:#c98a12}
+#field .duties div:nth-child(2) svg{stroke:#1a9e8b}#field .duties div:nth-child(3) svg{stroke:#d9664b}#field .duties div:nth-child(4) svg{stroke:#3b6fd6}
+#field .duties h4{color:#0d1b36}#field .duties p{color:#4a5876}
 </style>
 </head>
 <body>
@@ -387,7 +404,7 @@ img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 
       <div class="itext">
         <span class="label">About Walter</span>
         <p class="big">For three years I worked inside World Vision's child sponsorship programme in Hazaribagh. Now I tell the stories behind that kind of work: children, poverty and public services, reported with care.</p>
-        <p class="lede">I am a final-term Media Studies and Journalism student at ULAB, graduating in December 2026. I want to bring ethical, inclusive and impact-focused communication to NGOs, development organisations and newsrooms.</p>
+        <p class="lede">I am a Media Studies and Journalism graduate of ULAB (BSS, December 2026). I want to bring ethical, inclusive and impact-focused communication to NGOs, development organisations and newsrooms.</p>
         <p class="sig">Walter Aongkon Rozario<small>Dhaka, Bangladesh</small></p>
       </div>
     </div>
@@ -436,6 +453,7 @@ img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 
       <li>
         <div class="when"><b>2022</b>to Dec 2026</div>
         <div class="what">
+          <span class="org-logo"><img src="img/ulab.png" width="1200" height="407" alt="University of Liberal Arts Bangladesh (ULAB)" loading="lazy" decoding="async"></span>
           <span class="org">University of Liberal Arts Bangladesh</span>
           <h3>BSS, Media Studies and Journalism</h3>
           <p>Digital Journalism concentration, studied alongside the field work.</p>
