@@ -10,7 +10,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Walter Aongkon Rozario | Development Communications and Journalism">
 <meta property="og:description" content="Field-based storytelling on children, poverty and public services, from three years with World Vision Bangladesh in Hazaribagh.">
-<meta property="og:image" content="img/profile.jpeg">
+<meta property="og:image" content="https://walter-rozario.vercel.app/img/profile.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b36'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23f3c77a'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/profile.jpeg">
@@ -209,7 +209,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.45}
 .contact{position:relative;background:#ffffff;color:#0d1b36;overflow:hidden;color-scheme:light}
 .contact h2{font-size:clamp(38px,6vw,76px);max-width:14ch}
 .contact p{color:#4a5263;max-width:52ch;font-size:20px}
-.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;position:relative}
+.cl{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;position:relative}
 .cl div{border-top:1px solid #e3e6ee;padding-top:14px}
 .cl small{display:block;font:500 14px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;color:#6b7590}
 .cl a,.cl b{font:500 clamp(20px,2vw,24px) -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;text-decoration:none;overflow-wrap:anywhere}
@@ -362,6 +362,40 @@ img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 
 #field .duties svg{stroke:#c98a12}
 #field .duties div:nth-child(2) svg{stroke:#1a9e8b}#field .duties div:nth-child(3) svg{stroke:#d9664b}#field .duties div:nth-child(4) svg{stroke:#3b6fd6}
 #field .duties h4{color:#0d1b36}#field .duties p{color:#4a5876}
+
+/* ===== Design pass: scroll reveals + polish ===== */
+:root{--ease-out:cubic-bezier(.16,1,.3,1)}
+.js-rv .rv{opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out),translate .9s var(--ease-out);transition-delay:calc(var(--i,0)*90ms)}
+.js-rv .rv.in{opacity:1;translate:0 0}
+.js-rv .rv-img{clip-path:inset(12% 0 0 0 round 4px);transition:clip-path 1.2s var(--ease-out);transition-delay:calc(var(--i,0)*90ms)}
+.js-rv .rv-img img{scale:1.12;transition:scale 1.6s var(--ease-out),filter .6s}
+.js-rv .rv-img.in{clip-path:inset(0 0 0 0 round 4px)}
+.js-rv .rv-img.in img{scale:1}
+.js-rv .mosaic figure.in:hover img,.js-rv .story:hover .rv-img.in img{scale:1.04}
+/* timeline dots light up as each entry is reached */
+.js-rv .tl li::after{transition:background .5s,box-shadow .6s,transform .5s var(--ease-out);transform:scale(.6)}
+.js-rv .tl li.in::after,.js-rv #field .tl li.in::after{transform:scale(1);background:var(--sun);box-shadow:0 0 0 6px rgba(243,199,122,.22)}
+/* hover polish */
+.story .ph{overflow:hidden}.story .ph img{transition:scale .9s var(--ease-out)}
+.story:hover .ph img{scale:1.04}
+.principles div{transition:translate .4s var(--ease-out)}.principles div:hover{translate:0 -4px}
+.btn{transition:background .25s,border-color .25s,color .25s,transform .2s var(--ease-out)}.btn:active,.cvbtn:active{transform:scale(.97)}
+.cl a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease-out)}
+.cl a:hover{text-decoration:none;background-size:100% 1px}
+/* watch buttons: prominent play pills */
+a.go{gap:10px;min-height:48px;margin-top:10px;padding:0 22px 0 8px;border-radius:999px;background:#0d1b36;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 6px 18px -8px rgba(13,27,54,.55);transition:background .25s,transform .25s var(--ease-out),box-shadow .25s,gap .3s var(--ease-out)}
+a.go::before{content:"";width:34px;height:34px;flex:none;border-radius:50%;background:#f3c77a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%230d1b36'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .3s var(--ease-out)}
+a.go:hover{background:#1d3a78;transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(13,27,54,.6);gap:14px;text-decoration:none}
+a.go:hover::before{transform:scale(1.08)}
+a.go:active{transform:scale(.97)}
+@media(max-width:900px){.cl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cl{grid-template-columns:minmax(0,1fr)}}
+/* field section: soft edge so it separates from neighbouring white bands */
+#field{background:linear-gradient(#f7f9fc,#fff 220px)}
+/* internship outputs list (filled in later) */
+.outputs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.outputs:empty{display:none}
+.outputs li{position:relative;padding-left:20px;color:#4a5876}.outputs li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:#c98a12}
+::selection{background:#f3c77a;color:#0d1b36}
+@media(prefers-reduced-motion:reduce){.js-rv .rv,.js-rv .rv-img,.js-rv .rv-img img{opacity:1!important;translate:none!important;clip-path:none!important;scale:1!important}}
 </style>
 </head>
 <body>
@@ -380,14 +414,14 @@ img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 
 </div></nav>
 
 <header class="cover" id="top">
-  <div class="reel" aria-hidden="true"><div class="col c1"><div class="track"><img src="img/runway.jpg" alt=""><img src="img/gd-shop.jpg" alt=""><img src="img/mask.jpg" alt=""><img src="img/iftar.jpg" alt=""><img src="img/runway.jpg" alt=""><img src="img/gd-shop.jpg" alt=""><img src="img/mask.jpg" alt=""><img src="img/iftar.jpg" alt=""></div></div><div class="col c2"><div class="track"><img src="img/trash-group.jpg" alt=""><img src="img/chart-dropout.jpg" alt="" class="w"><img src="img/model.jpg" alt=""><img src="img/gd-desk.jpg" alt=""><img src="img/trash-group.jpg" alt=""><img src="img/chart-dropout.jpg" alt="" class="w"><img src="img/model.jpg" alt=""><img src="img/gd-desk.jpg" alt=""></div></div><div class="col c3"><div class="track"><img src="img/path.jpg" alt=""><img src="img/gd-form.jpg" alt=""><img src="img/chart-region.jpg" alt="" class="w"><img src="img/runway.jpg" alt=""><img src="img/path.jpg" alt=""><img src="img/gd-form.jpg" alt=""><img src="img/chart-region.jpg" alt="" class="w"><img src="img/runway.jpg" alt=""></div></div></div>
+  <div class="reel" aria-hidden="true"><div class="col c1"><div class="track"><img src="img/runway.jpg" alt=""><img src="img/gd-shop.jpg" alt=""><img src="img/mask.jpg" alt=""><img src="img/iftar.jpg" alt=""><img aria-hidden="true" src="img/runway.jpg" alt=""><img aria-hidden="true" src="img/gd-shop.jpg" alt=""><img aria-hidden="true" src="img/mask.jpg" alt=""><img aria-hidden="true" src="img/iftar.jpg" alt=""></div></div><div class="col c2"><div class="track"><img src="img/trash-group.jpg" alt=""><img src="img/chart-dropout.jpg" alt="" class="w"><img src="img/model.jpg" alt=""><img src="img/gd-desk.jpg" alt=""><img aria-hidden="true" src="img/trash-group.jpg" alt=""><img aria-hidden="true" src="img/chart-dropout.jpg" alt="" class="w"><img aria-hidden="true" src="img/model.jpg" alt=""><img aria-hidden="true" src="img/gd-desk.jpg" alt=""></div></div><div class="col c3"><div class="track"><img src="img/path.jpg" alt=""><img src="img/gd-form.jpg" alt=""><img src="img/chart-region.jpg" alt="" class="w"><img src="img/runway.jpg" alt=""><img aria-hidden="true" src="img/path.jpg" alt=""><img aria-hidden="true" src="img/gd-form.jpg" alt=""><img aria-hidden="true" src="img/chart-region.jpg" alt="" class="w"><img aria-hidden="true" src="img/runway.jpg" alt=""></div></div></div>
   <div class="shade"></div>
   <div class="wrap">
     <p class="who up">Development communications and digital journalism, Dhaka</p>
     <h1><span class="ln"><span>Walter</span></span><span class="ln"><span>Aongkon</span></span><span class="ln"><span>Rozario</span></span></h1>
     <p class="line up d1">I report on <span class="sr">children at work, child rights, public services, poverty in Dhaka and viral rumours</span><span class="rot" aria-hidden="true"><span><span>children at work</span><span>child rights</span><span>public services</span><span>poverty in Dhaka</span><span>viral rumours</span><span>children at work</span></span></span></p>
     <p class="bnq up d2"><span class="bn">শিশুদের শ্রম নয়, শৈশব দরকার</span>Children need a childhood, not work. The closing line of my documentary on child labour in Hazaribagh.</p>
-    <div class="btns up d3"><a class="btn solid" href="#stories">Read the stories</a><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="cv/Walter_Aongkon_Rozario_CV.docx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a></div>
+    <div class="btns up d3"><a class="btn solid" href="#stories">Read the stories</a><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="/cv/Walter_Aongkon_Rozario_CV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a></div>
     <div class="trust up d4"><small>Worked and trained with</small><span>World Vision Bangladesh</span><i></i><span>ULAB</span><i></i><span>Fojo Media Institute</span><i></i><span>MRDI</span></div>
   </div>
   <div class="cue" aria-hidden="true"><i></i>Scroll</div>
@@ -427,7 +461,9 @@ img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 
         <div class="what">
           <span class="org">World Vision Bangladesh</span>
           <h3>Intern, External and Brand Communication</h3>
-          <p>Working with the team that presents World Vision's programmes to supporters, partners and the public, where field experience meets storytelling.</p>
+          <p>Worked with the team that presents World Vision's programmes to supporters, partners and the public, where field experience meets storytelling.</p>
+          <!-- TODO: add 2 to 3 real outputs from the internship as <li> items, then remove this comment -->
+          <ul class="outputs"></ul>
         </div>
       </li>
       <li class="main">
@@ -456,7 +492,7 @@ img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 
           <span class="org-logo"><img src="img/ulab.png" width="1200" height="407" alt="University of Liberal Arts Bangladesh (ULAB)" loading="lazy" decoding="async"></span>
           <span class="org">University of Liberal Arts Bangladesh</span>
           <h3>BSS, Media Studies and Journalism</h3>
-          <p>Digital Journalism concentration, studied alongside the field work.</p>
+          <p>Digital Journalism concentration, completed while working part-time with World Vision Bangladesh.</p>
         </div>
       </li>
     </ol>
@@ -605,9 +641,11 @@ img.mono{object-fit:cover;background:#0d1b36;box-shadow:0 0 0 2px var(--bg),0 0 
     <div class="cl">
       <div><small>Email</small><a href="mailto:walter.rozario96@gmail.com">walter.rozario96@gmail.com</a><br><button type="button" class="copy" id="copy">Copy email</button></div>
       <div><small>Phone</small><a href="tel:+8801864908916">+880 1864 908916</a></div>
+      <!-- TODO: replace placeholder with Walter's real LinkedIn profile URL -->
+      <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn profile</a></div>
       <div><small>Based in</small><b>Dhaka, Bangladesh</b></div>
     </div>
-    <a class="cvbtn" href="cv/Walter_Aongkon_Rozario_CV.docx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
+    <a class="cvbtn" href="/cv/Walter_Aongkon_Rozario_CV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
   </div>
 </section>
 </main>
@@ -650,6 +688,16 @@ document.getElementById("prev").addEventListener("click",()=>step(-1));
 document.getElementById("next").addEventListener("click",()=>step(1));
 gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
 
+/* design pass: staggered scroll reveals */
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ document.documentElement.classList.add("js-rv");
+ const groups=[[".shead",0],[".tl li",0],[".duties div",1],[".story>div:not(.pic)",0],[".principles div",1],[".cards>*",1],[".row",0],[".creds>*",1],[".cl div",1],[".stats",0],[".skills",0]];
+ const imgs=[".story .pic",".mosaic figure"];
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+ const tag=(el,cls,i)=>{if(el.closest(".cover"))return;el.classList.add(cls);el.style.setProperty("--i",i);io2.observe(el)};
+ groups.forEach(([q,st])=>document.querySelectorAll(q).forEach(el=>tag(el,"rv",st?[...el.parentNode.children].indexOf(el)%4:0)));
+ imgs.forEach(q=>document.querySelectorAll(q).forEach(el=>tag(el,"rv-img",q.includes("mosaic")?[...el.parentNode.children].indexOf(el)%4:0)));
+}
 document.getElementById("yr").textContent=new Date().getFullYear();
 const cp=document.getElementById("copy");
 cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("walter.rozario96@gmail.com");cp.textContent="Copied"}catch(e){cp.textContent="Select the address above"}setTimeout(()=>cp.textContent="Copy email",2200)});
