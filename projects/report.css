@@ -1,0 +1,46 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0e14);--ink:light-dark(#111827,#eef1f6);--soft:light-dark(#4a5263,#b5bfd0);--line:light-dark(#e3e6ee,#242b3a);--panel:light-dark(#f4f6fa,#121826);--green:light-dark(#1d3a78,#a9c3f5);--sun:#f3c77a;--teal:#1f8a7d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bn,.bn *{font-family:"Hind Siliguri",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:15px}
+.top a{text-decoration:none;font-weight:600}
+.top a:hover{color:var(--green)}
+.top .n{margin-left:auto;display:flex;gap:6px}
+.top .n a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-weight:500}
+.hero{background:#0d1b36;color:#fff;padding:clamp(56px,9vw,112px) max(6vw,20px) clamp(44px,6vw,72px)}
+.hero .in,.doc{max-width:760px;margin:0 auto}
+.kind{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sun);margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 14px}
+.hero p.sub{font-size:clamp(18px,1.8vw,21px);color:#c9d3e6;margin:0 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#c9d3e6}
+.facts b{color:#fff;font-weight:600}
+.cover{max-width:960px;margin:-36px auto 0;padding:0 max(6vw,20px)}
+.cover img{width:100%;max-height:520px;object-fit:cover;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.doc{padding:clamp(40px,6vw,72px) max(6vw,20px) 80px}
+.doc h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.025em;line-height:1.15;margin:48px 0 14px;font-weight:650}
+.doc h3{font-size:20px;letter-spacing:-.015em;margin:30px 0 8px;font-weight:650}
+.doc p{margin:0 0 16px}
+.doc ul,.doc ol{padding-left:22px;margin:0 0 18px}.doc li{margin-bottom:8px}
+.doc blockquote{margin:28px 0;padding:6px 0 6px 22px;border-left:3px solid var(--sun);font-size:20px;line-height:1.55;font-weight:500}
+.doc figure{margin:28px 0}.doc figure img{border-radius:12px;width:100%}
+.doc figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.gal2,.gal3{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.gal3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal2 figure,.gal3 figure{margin:12px 0}.gal3 img{aspect-ratio:3/4;object-fit:cover}
+table{width:100%;border-collapse:collapse;margin:18px 0 24px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--panel)}
+table.kv th{width:30%}
+.note{background:var(--panel);border-left:3px solid var(--teal);padding:14px 18px;border-radius:8px;font-size:16px;margin:0 0 28px}
+.by{color:var(--soft);font-style:italic}
+.script{background:var(--panel);border-radius:14px;padding:6px 24px 14px;margin:12px 0 24px}
+.refs p{font-size:15px;color:var(--soft);padding-left:24px;text-indent:-24px}
+details.orig{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0 22px}
+details.orig summary{cursor:pointer;font-weight:600}
+.watch{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#0d1b36;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;margin-top:6px}
+.watch:hover{background:#fff}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
+.pager a{text-decoration:none;max-width:48%}.pager small{display:block;color:var(--soft);font-size:13px}.pager b{font-weight:600}
+.pager a:hover b{color:var(--green)}
+@media(max-width:700px){.gal2,.gal3{grid-template-columns:1fr}.top .n{display:none}table{font-size:14px}}
