@@ -12,7 +12,17 @@
 <link rel="stylesheet" href="report.css">
 </head>
 <body>
-<nav class="top"><a href="../index.html#stories">&#8592; Back to portfolio</a><span class="n"><a href="childhood-on-the-workshop-floor.html">Previous</a><a href="mojo-documentary.html">Next</a></span></nav>
+<nav aria-label="Site"><div class="in">
+  <a class="brand" href="/"><img class="mono" src="/img/avatar.jpg" width="34" height="34" alt=""><b>Walter Aongkon Rozario</b></a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  <div class="links" id="links">
+    <a href="/#field">Field Work</a>
+    <a class="on" href="/projects/">Projects</a>
+    <a href="/#art">Art &amp; Advocacy</a>
+    <a href="/#approach">How I Work</a>
+    <a class="c" href="/#contact">Get in Touch</a>
+  </div>
+</div></nav>
 <header class="hero"><div class="in">
 <span class="kind">Project 09 &middot; Multimedia News Story</span>
 <h1>Media Coverage and Framing</h1>
@@ -25,5 +35,11 @@
 <h2>Planning Note</h2><p><b>Topic focus:</b> How different news media outlets frame the same incident differently and how agenda-setting influences public understanding of news.</p><p><b>Case study:</b> Coverage of the shooting of Sharif Osman Hadi by Jamuna TV (television news) and The Daily Star (online print news).</p><p><b>Purpose:</b> To show that news media are not fully neutral conveyors of facts. Through framing and agenda-setting, media outlets shape how events are understood and what aspects of a story audiences focus on. The project aims to increase media literacy and encourage critical news consumption.</p><h3>Key concepts</h3><ul><li><b>Framing:</b> how language, visuals, tone, and emphasis shape meaning</li><li><b>Agenda-setting:</b> how media decide what issues or angles are important</li></ul><h3>Methodology</h3><p>A qualitative content analysis compares visual style, tone, and urgency in Jamuna TV coverage with language, detail, and investigative focus in The Daily Star coverage, across the first three days of reporting after the incident.</p><h3>Production plan</h3><ul><li>Format: visual explainer video</li><li>Duration: minimum 3 minutes</li><li>Elements: voice-over narration, subtitles, news screenshots and clips, simple text graphics</li><li>Editing software: Adobe Premiere Pro</li></ul><h3>Expected outcome</h3><ul><li>Different platforms frame the same event differently.</li><li>Media choices influence public perception.</li><li>Media literacy is essential for understanding news critically.</li></ul><h2>Script</h2><div class="script"><p>We often watch and read the news.</p><p>But it is often seen that the same incident is presented differently by different media outlets.</p><p>How media literacy works behind this can be easily understood from this video.</p><p>To understand this issue, it is very important for us to know two things. One is framing, and the other is agenda setting.</p><p>Framing means from which perspective you are seeing the news. Which words are being used, which images are being shown, and which issues are being given more importance: all of these together make up framing.</p><p>And agenda setting means the media decides which issues you will think more about.</p><p>In Bangladesh's news media, this is a very common phenomenon. Because the audiences of TV channels and newspapers are different, their style of reporting is also different. As a result, even if the news is the same, the presentation is not the same.</p><p>Now let's come to the report of Jamuna TV, and the way it presented the news of Sharif Osman Hadi being shot. There, more emphasis was given to visuals and rapid updates. Video footage, live updates, and breaking news: all these elements were used to present the incident as urgent. This creates an immediate reaction in the minds of the viewers.</p><p>On the other hand, The Daily Star presented the incident in a comparatively calm and information-based manner. Here the focus was on what happened, who said what, and how far the investigation has progressed. The language was neutral, so that readers can understand and interpret it in their own way.</p><p>When these two presentations are compared, one thing becomes clear: news media does not only inform people. Through presentation, it also creates meaning.</p><p>Therefore, we should be conscious while consuming news.</p><p>I was with you, Walter Aongkon Rozario.</p></div>
 <div class="pager"><a href="childhood-on-the-workshop-floor.html"><small>&#8592; Previous</small><b>Childhood on the Workshop Floor</b></a><a href="mojo-documentary.html" style="text-align:right"><small>Next &#8594;</small><b><span class="bn">কারখানায় হারিয়ে যাওয়া শৈশব</span></b></a></div>
 </main>
+<script>{const nav=document.querySelector("nav"),bg=document.getElementById("burger");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>8),{passive:true});
+const setMenu=o=>{nav.classList.toggle("open",o);document.body.classList.toggle("lock",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu")};
+bg.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+document.querySelectorAll("nav .links a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});}</script>
 </body>
 </html>

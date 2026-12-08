@@ -12,7 +12,17 @@
 <link rel="stylesheet" href="report.css">
 </head>
 <body>
-<nav class="top"><a href="../index.html#stories">&#8592; Back to portfolio</a><span class="n"><a href="trashion-show.html">Previous</a><a href="childhood-on-the-workshop-floor.html">Next</a></span></nav>
+<nav aria-label="Site"><div class="in">
+  <a class="brand" href="/"><img class="mono" src="/img/avatar.jpg" width="34" height="34" alt=""><b>Walter Aongkon Rozario</b></a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  <div class="links" id="links">
+    <a href="/#field">Field Work</a>
+    <a class="on" href="/projects/">Projects</a>
+    <a href="/#art">Art &amp; Advocacy</a>
+    <a href="/#approach">How I Work</a>
+    <a class="c" href="/#contact">Get in Touch</a>
+  </div>
+</div></nav>
 <header class="hero"><div class="in">
 <span class="kind">Project 07 &middot; Video Art</span>
 <h1>Path</h1>
@@ -25,5 +35,11 @@
 <h2>Concept Paper for Video Art</h2><h3>1. Core Concept &amp; Idea</h3><p><b>Topic:</b> Desirable Difficulties ‘Path’</p><p><b>Definition:</b> Desirable difficulties refer to learning conditions or tasks that, while initially appearing challenging or frustrating, ultimately enhance long-term retention and understanding. These difficulties foster deeper learning by encouraging active engagement, critical thinking, and the development of robust cognitive skills.</p><p><b>Perspective &amp; Approach:</b> Desirable difficulties challenge learners to engage more deeply with the material, leading to better long-term retention, understanding, and transfer of knowledge to new contexts. By embracing these challenges, learners can become more effective and resilient in their pursuit of knowledge and skills. My viewpoint presents a comparable type of desirable difficulty in a unique way.</p><p><b>Key Benefits:</b> Enhanced learning and retention, critical thinking, and problem-solving skills.</p><p><b>Potential Limitations / Challenges:</b> Implementation can be time-consuming.</p><p><b>Objective:</b> It is a simple idea about how facing challenges while learning can actually help us remember things better and become smarter. Because not many people know about it, this video art aims to spread the word. If we understand and use these “desirable difficulties” in our studies, we can remember things longer, think more critically, and do better in academics and professional work. <i>“Let's make learning easier by making it a little harder!”</i></p><p><b>Core Message:</b> Meaningful success in the future hinges on effective learning, emphasizing the necessity of embracing desirable difficulties, the ‘Path’.</p><h3>2. Visualization &amp; Shot Breakdown</h3><table><tr><th>Shot</th><th>Visual description &amp; camera details</th><th>Sound</th></tr><tr><td>1</td><td>A Rubik's Cube is shown turned upside down. The cube is sorted and set to a color, and the title word “Path” is shown on screen. Camera: low angle focused on the hands and cube only.</td><td>Authentic sounds of objects</td></tr><tr><td>2</td><td>A boy comes out of a room made of sofa cushions; the room is referred to as an academy.</td><td>Authentic sounds of objects</td></tr><tr><td>3</td><td>A doll is shown in place of the boy at the reading table in front of a book, visualizing that the boy is reading.</td><td>Authentic sounds of objects</td></tr><tr><td>4</td><td>A puppet is shown in front of a monitor displaying a learning method on YouTube.</td><td>Authentic sounds of objects</td></tr><tr><td>5</td><td>The doll sits on the table next to some books, with a paper reading ‘Grade-D’ in front of it.</td><td>Authentic sounds of objects</td></tr></table><h3>3. Production Plan</h3><table class="kv"><tr><th>Cast</th><td>Martin Ayon</td></tr><tr><th>Editing</th><td>Walter Aongkon Rozario</td></tr><tr><th>Helping hand</th><td>Noor Muhammad Fahim</td></tr><tr><th>Location</th><td>Bashbari, Mohammadpur, Dhaka</td></tr><tr><th>Equipment</th><td>iPhone 14 (camera)</td></tr><tr><th>Budget</th><td>Approximately 800 BDT</td></tr><tr><th>Props</th><td>Doll / puppet, Rubik's Cube, paper with “Grade-D”, books, table, monitor, sofa cushions for the academy setup</td></tr></table>
 <div class="pager"><a href="trashion-show.html"><small>&#8592; Previous</small><b>Echo System Restoration</b></a><a href="childhood-on-the-workshop-floor.html" style="text-align:right"><small>Next &#8594;</small><b>Childhood on the Workshop Floor</b></a></div>
 </main>
+<script>{const nav=document.querySelector("nav"),bg=document.getElementById("burger");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>8),{passive:true});
+const setMenu=o=>{nav.classList.toggle("open",o);document.body.classList.toggle("lock",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu")};
+bg.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+document.querySelectorAll("nav .links a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});}</script>
 </body>
 </html>
